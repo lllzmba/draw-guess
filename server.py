@@ -41,7 +41,8 @@ DEFAULT_BASE_URL = "https://api.deepseek.com"
 DEFAULT_MODEL = "deepseek-chat"
 MAX_BODY_BYTES = 96 * 1024
 MAX_TOPIC_CHARS = 80
-MAX_COUNT = 30
+MAX_EXTRA_CHARS = 80
+MAX_COUNT = 50
 MIN_COUNT = 3
 UPSTREAM_TIMEOUT = 65
 
@@ -131,28 +132,44 @@ def normalize_chat_url(base_url: str) -> str:
 
 def difficulty_text(level: str) -> str:
     if level == "easy":
-        return "轻松：日常生活里常见的物品、动物、食物或简单动作，几乎人人都能一眼画出来"
+        return "轻松：日常生活里常见的物品、动物、食物或简单动作，具体、直观、几乎人人都能一眼画出来"
     if level == "hard":
-        return "烧脑：成语、抽象场景或脑洞组合，但仍然要能用简笔画表达，不要只靠文字谐音"
-    return "混合：一半是具体常见的东西，一半需要一点联想；适合朋友聚会，好玩但不至于卡住"
+        return (
+            "抽象：主要出情绪、状态、成语、互联网/社会现象、科幻或超现实场景，"
+            "要能通过象征和意象画出来，但不要纯谐音或无法表达的词。"
+            "参考方向：精神内耗、社恐、时间循环、信息茧房、画饼充饥、脑内小剧场、平行宇宙、拖延症。"
+        )
+    return (
+        "混合：大约一半是具体常见的东西，至少三分之一是成语、情绪、抽象状态或场景，"
+        "让题目有联想空间，不要一整批都是物品"
+    )
 
 
-def build_messages(topic: str, difficulty: str, count: int) -> list[dict[str, str]]:
+def build_messages(
+    topic: str, difficulty: str, count: int, extra: str = ""
+) -> list[dict[str, str]]:
     system_prompt = (
         "你是一个中文「你画我猜」出题引擎。请根据主题、难度和数量生成适合画的词语。\n"
         "硬性要求：\n"
-        "1. 每个词 2 到 6 个汉字（四字成语也可以），要具体、可视、能靠简笔画表达；"
-        "不要出需要复杂解释、纯谐音梗或无法画出的词。\n"
-        "2. 不要出现品牌、真人姓名、影视动漫 IP、英文、数字编号或标点符号。\n"
-        "3. 同一批词要有变化，避免近义词和高度重复。\n"
-        "4. 只输出合法 JSON，格式为 {\"words\":[\"词1\",\"词2\"]}。"
+        "1. 每个词 2 到 8 个汉字，必须能通过简笔画、符号或画面隐喻表达；"
+        "不要出纯谐音梗、纯文字梗、需要长篇解释或完全无法画出的词。\n"
+        "2. 难度决定抽象程度：轻松偏具体；混合至少三分之一抽象；抽象档大多数是"
+        "情绪、状态、成语、社会现象、科幻或超现实概念。抽象词也要能画，不要只堆名词。\n"
+        "3. 不要出现品牌、真人姓名、影视动漫 IP、英文、数字编号或标点符号。\n"
+        "4. 同一批词要有变化，避免近义词、同一场景重复；数量多时可从主题的相关"
+        "子场景、情绪和隐喻扩展，但不要用近义词凑数。\n"
+        "5. 只输出合法 JSON，格式为 {\"words\":[\"词1\",\"词2\"]}。"
         "不要输出 Markdown 代码块，不要解释，不要额外文字。\n"
     )
     theme = topic or "随机惊喜（由你选择一个有趣、多元的方向）"
+    extra_line = (
+        f"附加要求（不得违反上面的硬性规则）：{extra}\n" if extra else ""
+    )
     user_prompt = (
         f"主题：{theme}\n"
         f"难度：{difficulty_text(difficulty)}\n"
-        f"数量：正好 {count} 个，不要少太多，也不要用近义词凑数。\n"
+        f"数量：正好 {count} 个，尽量输出满 {count} 个；不要少太多，也不要用近义词凑数。\n"
+        f"{extra_line}"
         "现在请输出 JSON。"
     )
     return [
@@ -235,14 +252,15 @@ class ApiError(Exception):
 
 def request_ai(payload: dict) -> tuple[list[str], str, str]:
     topic = str(payload.get("topic", "") or "").strip()[:MAX_TOPIC_CHARS]
+    extra = str(payload.get("extra", "") or "").strip()[:MAX_EXTRA_CHARS]
     difficulty = str(payload.get("difficulty", "mixed") or "mixed").strip().lower()
     if difficulty not in {"easy", "mixed", "hard"}:
         difficulty = "mixed"
 
     try:
-        count = int(payload.get("count", 15))
+        count = int(payload.get("count", 20))
     except (TypeError, ValueError):
-        count = 15
+        count = 20
     count = max(MIN_COUNT, min(MAX_COUNT, count))
 
     client_key = payload.get("apiKey")
@@ -276,9 +294,9 @@ def request_ai(payload: dict) -> tuple[list[str], str, str]:
 
     request_body = {
         "model": model,
-        "messages": build_messages(topic, difficulty, count),
-        "temperature": 1.05,
-        "max_tokens": 1800,
+        "messages": build_messages(topic, difficulty, count, extra),
+        "temperature": 1.12,
+        "max_tokens": max(1800, min(5000, count * 80)),
         "stream": False,
     }
     body = json.dumps(request_body, ensure_ascii=False).encode("utf-8")

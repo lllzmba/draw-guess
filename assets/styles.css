@@ -1608,17 +1608,25 @@ svg {
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 4px;
-  max-width: 270px;
-  padding: 0 5px;
+  max-width: none;
+  overflow-x: auto;
+  padding: 0 2px 1px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.color-row::-webkit-scrollbar {
+  display: none;
 }
 
 .color-dot {
   position: relative;
   display: inline-flex;
-  width: 29px;
+  width: 26px;
   height: 29px;
+  flex: 0 0 26px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -1626,8 +1634,8 @@ svg {
 }
 
 .color-dot::before {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   border: 1.5px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   background: var(--dot);
@@ -3650,6 +3658,17 @@ svg {
   font-weight: 700;
 }
 
+.field-label small {
+  color: var(--muted-light);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.field-extra {
+  margin-top: -6px;
+  margin-bottom: 14px;
+}
+
 .field input {
   height: 47px;
   padding: 0 14px;
@@ -3725,6 +3744,15 @@ svg {
   justify-content: center;
   gap: 1px;
   min-height: 42px;
+  font-size: 11px;
+}
+
+.segmented-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.segmented-4 button {
+  min-height: 38px;
   font-size: 11px;
 }
 
@@ -4180,13 +4208,14 @@ svg {
   }
 
   .color-row {
-    gap: 0;
-    padding: 0 2px;
+    gap: 3px;
+    padding: 0 1px;
   }
 
   .color-dot {
-    width: 27px;
+    width: 25px;
     height: 27px;
+    flex-basis: 25px;
   }
 
   .color-dot::before {

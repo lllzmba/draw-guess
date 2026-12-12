@@ -15,10 +15,14 @@
   const COLORS = [
     { hex: '#20312A', name: '墨黑' },
     { hex: '#D95135', name: '珊瑚红' },
+    { hex: '#E58A2B', name: '橙色' },
+    { hex: '#D69A22', name: '姜黄' },
     { hex: '#2D7158', name: '松针绿' },
     { hex: '#3E7CB8', name: '湖水蓝' },
-    { hex: '#D69A22', name: '姜黄' },
-    { hex: '#8B5BB5', name: '葡萄紫' }
+    { hex: '#8B5BB5', name: '葡萄紫' },
+    { hex: '#B45C86', name: '莓粉' },
+    { hex: '#7A5B3D', name: '栗棕' },
+    { hex: '#5A6670', name: '雾灰' }
   ];
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -36,7 +40,7 @@
     aiSelected: new Set(),
     aiSource: 'ai',
     aiLevel: 'mixed',
-    aiCount: 15,
+    aiCount: 20,
     aiHealthPromise: null,
     allowClientEndpoint: false
   };
@@ -139,7 +143,7 @@
       'sheet-rules', 'rules-list',
       'sheet-bank', 'bank-sheet-count', 'word-add-form', 'word-input', 'bank-warning',
       'bank-word-list', 'pack-list', 'btn-clear-bank',
-      'sheet-ai', 'ai-setup', 'ai-topic', 'ai-theme-chips', 'ai-level-segment',
+      'sheet-ai', 'ai-setup', 'ai-topic', 'ai-extra', 'ai-theme-chips', 'ai-level-segment',
       'ai-count-segment', 'ai-config', 'ai-status-dot', 'ai-config-state', 'ai-key',
       'ai-base', 'ai-model', 'btn-save-ai-config', 'ai-status', 'btn-ai-generate',
       'btn-local-generate', 'ai-results', 'ai-result-count', 'ai-word-grid',
@@ -1006,6 +1010,7 @@
     try {
       const payload = {
         topic,
+        extra: els.aiExtra.value.trim(),
         difficulty: ui.aiLevel,
         count: ui.aiCount,
         baseUrl: state.ai.baseUrl,

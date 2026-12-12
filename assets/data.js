@@ -72,12 +72,12 @@
     { bg: '#EFE5D9', fg: '#6B513A' }
   ];
 
-  const AI_THEMES = ['夏日海边', '校园生活', '深夜食堂', '动物派对', '科幻脑洞', '周末露营'];
+  const AI_THEMES = ['夏日海边', '校园生活', '深夜食堂', '动物派对', '科幻脑洞', '周末露营', '情绪瞬间', '互联网日常'];
 
   const AI_LEVELS = [
-    { id: 'easy', label: '轻松', hint: '一眼能画' },
-    { id: 'mixed', label: '混合', hint: '有点挑战' },
-    { id: 'hard', label: '烧脑', hint: '脑洞大开' }
+    { id: 'easy', label: '轻松', hint: '具体好画' },
+    { id: 'mixed', label: '混合', hint: '具体 + 抽象' },
+    { id: 'hard', label: '抽象', hint: '脑洞 / 意境' }
   ];
 
   const LOCAL_THEME_POOLS = {

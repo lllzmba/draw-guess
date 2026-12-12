@@ -762,6 +762,11 @@
           </label>
           <div class="theme-chips" id="ai-theme-chips"></div>
 
+          <label class="field field-extra" for="ai-extra">
+            <span class="field-label">附加要求 <small>可选</small></span>
+            <input id="ai-extra" type="text" maxlength="60" placeholder="例如：更抽象、成语多一点、要能画出来" autocomplete="off">
+          </label>
+
           <div class="form-block">
             <span class="field-label">难度</span>
             <div class="segmented segmented-3" id="ai-level-segment" role="group" aria-label="题目难度"></div>
@@ -769,10 +774,11 @@
 
           <div class="form-block">
             <span class="field-label">生成数量</span>
-            <div class="segmented segmented-3" id="ai-count-segment" role="group" aria-label="生成数量">
+            <div class="segmented segmented-4" id="ai-count-segment" role="group" aria-label="生成数量">
               <button data-count="10">10 个</button>
-              <button data-count="15" class="is-active">15 个</button>
-              <button data-count="20">20 个</button>
+              <button data-count="20" class="is-active">20 个</button>
+              <button data-count="30">30 个</button>
+              <button data-count="40">40 个</button>
             </div>
           </div>
 
