@@ -1,0 +1,26 @@
+{
+  "name": "你画我猜 · 在线联机 / 同屏",
+  "short_name": "你画我猜",
+  "description": "不同网络也能一起玩的你画我猜。创建房间实时联机，或一部手机同屏轮流画。支持自定义题库和 AI 出题。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EA",
+  "theme_color": "#F7F3EA",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

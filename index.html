@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#F7F3EA">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="不同网络也能一起玩的你画我猜。创建房间实时联机，或一部手机同屏轮流画。支持自定义题库和 AI 出题。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="application-name" content="你画我猜">
+  <meta name="apple-mobile-web-app-title" content="你画我猜">
+  <title>你画我猜 · 在线联机 / 同屏</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ==================== 首页 ==================== -->
+    <section class="screen screen-home is-active" id="screen-home" aria-labelledby="home-title">
+      <header class="home-top">
+        <div class="wordmark">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M6 23c3.5-1.2 4.2-5.3 7.2-4.7 3 .6 2.5 4.4 5.5 4.2 3.2-.2 4.5-4.7 7.3-3.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M7 9.5h11M7 14h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </span>
+          <span>你画我猜</span>
+        </div>
+        <span class="edition-pill">在线 · 同屏</span>
+      </header>
+
+      <main class="home-main">
+        <div class="home-copy">
+          <p class="kicker">DRAW&nbsp;&nbsp;·&nbsp;&nbsp;LAUGH&nbsp;&nbsp;·&nbsp;&nbsp;GUESS</p>
+          <h1 id="home-title">画得离谱<br><span class="accent-word">猜得上头</span></h1>
+          <p class="home-lead">一块屏幕，一群朋友。<br>一个人画，其他人猜。</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="guess-tag guess-tag-a">是老虎？</span>
+          <span class="guess-tag guess-tag-b">猫！</span>
+          <span class="art-dot art-dot-a"></span>
+          <span class="art-dot art-dot-b"></span>
+          <svg class="doodle-svg" viewBox="0 0 320 290" fill="none">
+            <circle cx="160" cy="147" r="124" fill="#F5D8C6"/>
+            <path d="M37 258c20-13 36-4 53-8 24-5 30-17 52-13 25 4 34 15 55 11 18-3 31-14 47-5" stroke="#D8C9B7" stroke-width="2" stroke-linecap="round"/>
+            <g transform="rotate(-3.5 160 146)">
+              <rect x="39" y="42" width="242" height="211" rx="19" fill="#FFFCF4"/>
+              <rect x="39" y="42" width="242" height="211" rx="19" stroke="#20312A" stroke-width="2.6"/>
+              <rect x="124" y="32" width="73" height="19" rx="3" fill="#F1D27C" transform="rotate(-4 160 42)"/>
+              <circle cx="241" cy="85" r="17" fill="#F2B94E"/>
+              <g stroke="#F2B94E" stroke-width="2.6" stroke-linecap="round">
+                <path d="M241 58v-6M241 118v-6M214 85h-6M274 85h-6M222 66l-4-4M260 104l4 4M260 66l4-4M222 104l-4 4"/>
+              </g>
+              <path d="M68 227c15-7 25-2 39-5 15-3 24-8 38-5 12 3 18 7 30 6 14-1 23-7 35-4" stroke="#9FC5A8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M78 242c18-7 34-3 51-8" stroke="#E9A58C" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M203 240c14-6 27-5 38-1" stroke="#93B4D7" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- 猫耳朵 -->
+              <path d="M115 112 108 81c-.5-2.5 2-4 4-2.6l22 14" fill="#F7C8B4" stroke="#20312A" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="m190 111 6-30c.6-2.5-2-4-4-2.5l-21 15" fill="#F7C8B4" stroke="#20312A" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="m116 104 4-13 9 8Z" fill="#EA8B75"/>
+              <path d="m190 104-4-13-8 8Z" fill="#EA8B75"/>
+              <!-- 猫头 -->
+              <path d="M111 134c0-27 19-44 44-44s45 17 45 44c0 27-18 44-45 44s-44-17-44-44Z" fill="#F9CEBA" stroke="#20312A" stroke-width="4"/>
+              <!-- 猫身 -->
+              <path d="M124 168c-10 20-7 49 27 52 36 3 49-25 37-51" fill="#F9CEBA" stroke="#20312A" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M130 216c4-3 8-3 12 0M167 216c4-3 8-3 12 0" stroke="#20312A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M187 198c18 7 27-7 20-17" stroke="#20312A" stroke-width="4" stroke-linecap="round"/>
+              <path d="M142 120c2.8 0 5 2.4 5 5.3s-2.2 5.2-5 5.2-5-2.3-5-5.2 2.2-5.3 5-5.3ZM174 120c2.8 0 5 2.4 5 5.3s-2.2 5.2-5 5.2-5-2.3-5-5.2 2.2-5.3 5-5.3Z" fill="#20312A"/>
+              <path d="M152 136h11l-5.5 6Z" fill="#E97F68"/>
+              <path d="M157.5 142v3c0 3-3 5-6 6M157.5 145c0 3 3 5 6 6" stroke="#20312A" stroke-width="2.8" stroke-linecap="round"/>
+              <g stroke="#20312A" stroke-width="2.4" stroke-linecap="round">
+                <path d="m131 135-18-4M131 140l-18 4M183 135l18-4M183 140l18 4"/>
+              </g>
+              <path d="M124 151c3-2 7-2 9-1M181 150c3-1 6 0 8 2" stroke="#E88570" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              <path d="M145 180c-6 4-10 10-11 15M169 180c6 5 9 10 10 15" stroke="#E2A28D" stroke-width="3" stroke-linecap="round"/>
+              <path d="m75 76 3-8 3 8 8 3-8 3-3 8-3-8-8-3Z" fill="#F2B94E" stroke="#20312A" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+            <path d="M277 232c8-7 17-7 24 0" stroke="#20312A" stroke-width="2" stroke-linecap="round"/>
+            <path d="m24 191 2.2-6 2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2Z" fill="#EA8B75"/>
+          </svg>
+        </div>
+
+        <div class="home-cta">
+          <div class="home-actions">
+            <button class="btn btn-primary btn-home" id="btn-online-play">
+              <span>和朋友联机</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn-soft btn-home-local" id="btn-enter-setup">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 17.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>同屏玩</span>
+            </button>
+          </div>
+          <p class="home-note">不同网络也能联机 · 也可以一部手机轮流画</p>
+        </div>
+      </main>
+
+      <footer class="home-foot">
+        <span>在线联机</span><i></i><span>同屏玩</span><i></i><span>2–8 人</span>
+      </footer>
+    </section>
+
+    <!-- ==================== 开局准备 ==================== -->
+    <section class="screen screen-setup" id="screen-setup" aria-labelledby="setup-title">
+      <header class="topbar">
+        <button class="icon-btn" id="btn-setup-home" aria-label="返回首页">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="topbar-title">开局准备</span>
+        <button class="text-btn" id="btn-rules">玩法</button>
+      </header>
+
+      <div class="page-scroll setup-scroll" id="setup-scroll">
+        <div class="page-intro">
+          <p class="kicker">SET THE TABLE</p>
+          <h1 id="setup-title">这局怎么玩？</h1>
+          <p>叫上朋友，挑好词。剩下的交给想象力。</p>
+        </div>
+
+        <section class="card players-card">
+          <div class="card-head">
+            <div>
+              <h2>玩家</h2>
+              <p>至少 2 人，按顺序轮流画</p>
+            </div>
+            <span class="count-pill" id="player-count">2 / 8</span>
+          </div>
+          <div class="player-list" id="player-list"></div>
+          <button class="add-player" id="btn-add-player">
+            <span class="add-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span>添加玩家</span>
+          </button>
+        </section>
+
+        <section class="card bank-card">
+          <div class="card-head">
+            <div>
+              <h2>题库</h2>
+              <p>从主题词包里挑，或者自己加</p>
+            </div>
+            <span class="count-pill" id="bank-count">36 词</span>
+          </div>
+          <div class="bank-preview" id="bank-preview"></div>
+          <div class="bank-actions">
+            <button class="btn btn-soft" id="btn-edit-bank">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 7.5 3 3" stroke="currentColor" stroke-width="1.8"/></svg>
+              编辑题库
+            </button>
+            <button class="btn btn-ai" id="btn-ai-bank">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 16.5c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z" fill="currentColor"/></svg>
+              AI 出题
+            </button>
+          </div>
+        </section>
+
+        <section class="card settings-card">
+          <div class="card-head">
+            <div>
+              <h2>本局设置</h2>
+              <p>时间不够可以偷偷加一点</p>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="setting-row">
+              <span>每轮时间</span>
+              <strong id="seconds-label">60 秒</strong>
+            </div>
+            <div class="segmented" id="seconds-segment" role="group" aria-label="每轮时间">
+              <button data-seconds="60" class="is-active">60 秒</button>
+              <button data-seconds="90">90 秒</button>
+              <button data-seconds="120">120 秒</button>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="setting-row">
+              <span>每人轮数</span>
+              <strong id="rounds-label">2 轮</strong>
+            </div>
+            <div class="segmented" id="rounds-segment" role="group" aria-label="每人轮数">
+              <button data-rounds="1">1 轮</button>
+              <button data-rounds="2" class="is-active">2 轮</button>
+              <button data-rounds="3">3 轮</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="setup-tip">小提示：题越具体越好画。太抽象的词，容易画成一场事故。</p>
+      </div>
+
+      <div class="bottom-dock">
+        <div class="dock-info">
+          <strong id="setup-summary">2 位玩家 · 36 个词</strong>
+          <span id="setup-estimate">约 3 分钟</span>
+        </div>
+        <button class="btn btn-primary" id="btn-start-game">开始游戏</button>
+      </div>
+    </section>
+
+    <!-- ==================== 交接画手 ==================== -->
+    <section class="screen screen-handoff game-screen" id="screen-handoff" aria-labelledby="handoff-name">
+      <header class="game-top">
+        <button class="icon-btn icon-btn-light" data-quit-game aria-label="结束游戏">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span class="game-progress" id="handoff-progress">第 1 轮 · 1 / 4</span>
+        <span class="topbar-spacer"></span>
+      </header>
+      <main class="handoff-main">
+        <p class="kicker">NEXT UP</p>
+        <div class="handoff-avatar" id="handoff-avatar">玩</div>
+        <p class="handoff-to">把手机交给</p>
+        <h1 id="handoff-name">玩家 1</h1>
+        <p class="handoff-hint">其他人先别偷看。<br>选好词，就开画。</p>
+      </main>
+      <div class="game-dock handoff-dock">
+        <div class="handoff-meta">
+          <span>本轮时间</span>
+          <strong id="handoff-time">60 秒</strong>
+        </div>
+        <button class="btn btn-primary" id="btn-ready">我准备好了</button>
+      </div>
+    </section>
+
+    <!-- ==================== 选词 ==================== -->
+    <section class="screen screen-pick game-screen" id="screen-pick" aria-labelledby="pick-title">
+      <header class="game-top">
+        <button class="icon-btn icon-btn-light" data-quit-game aria-label="结束游戏">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span class="game-progress" id="pick-progress">第 1 轮 · 1 / 4</span>
+        <span class="topbar-spacer"></span>
+      </header>
+      <main class="pick-main">
+        <div class="pick-head">
+          <p class="kicker">ONLY FOR THE DRAWER</p>
+          <h1 id="pick-title">选一个词</h1>
+          <p>选好后立刻开始计时，其他人请先移开视线。</p>
+        </div>
+        <div class="word-options" id="word-options"></div>
+        <p class="pick-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+          只有你能看到这三个词
+        </p>
+      </main>
+    </section>
+
+    <!-- ==================== 画布 ==================== -->
+    <section class="screen screen-draw game-screen" id="screen-draw" aria-labelledby="draw-heading">
+      <div class="draw-shell">
+        <header class="draw-top">
+          <button class="icon-btn icon-btn-light" data-quit-game aria-label="结束游戏">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="timer-pill" id="timer-pill">
+            <span id="timer-text">60</span><small>s</small>
+          </div>
+          <button class="peek-btn" id="btn-peek" aria-label="按住查看词语">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>按住看词</span>
+          </button>
+        </header>
+        <div class="draw-progress"><span id="draw-progress-bar"></span></div>
+        <div class="draw-heading-row">
+          <span class="game-progress" id="draw-progress-label">第 1 轮 · 1 / 4</span>
+          <span class="draw-hint">画给朋友看，别写字</span>
+        </div>
+
+        <main class="canvas-area">
+          <div class="canvas-paper" id="canvas-wrap">
+            <canvas id="draw-canvas" aria-label="绘画画布"></canvas>
+            <div class="peek-overlay" id="peek-overlay" hidden>
+              <span>你的词是</span>
+              <strong id="peek-word">火锅</strong>
+            </div>
+            <div class="canvas-empty" id="canvas-empty">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13.5 7.5 3 3" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span>从这里开始画</span>
+            </div>
+          </div>
+        </main>
+
+        <div class="draw-toolbar">
+          <div class="toolbar-row">
+            <div class="color-row" id="color-row" role="group" aria-label="画笔颜色"></div>
+            <button class="tool-btn eraser-btn" id="btn-eraser" aria-label="橡皮擦" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m8.5 19.5-4-4a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8l-8.2 8.2H8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 9 6 6M6 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="toolbar-row toolbar-row-lower">
+            <div class="size-row" id="size-row" role="group" aria-label="画笔粗细">
+              <button data-size="3" class="is-active" aria-label="细画笔"><i style="width:4px;height:4px"></i></button>
+              <button data-size="7" aria-label="中画笔"><i style="width:8px;height:8px"></i></button>
+              <button data-size="13" aria-label="粗画笔"><i style="width:13px;height:13px"></i></button>
+            </div>
+            <div class="toolbar-spacer"></div>
+            <button class="tool-btn" id="btn-undo" aria-label="撤销上一笔">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 7 4 12l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12h8.5a5.5 5.5 0 0 1 0 11H12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </button>
+            <button class="tool-btn" id="btn-clear" aria-label="清空画布">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 13h9.4l.8-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="draw-actions">
+          <button class="btn btn-primary btn-correct" id="btn-correct">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            猜对了
+          </button>
+          <p>大家都猜不出来也没关系，时间到会自动揭晓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 单轮结果 ==================== -->
+    <section class="screen screen-result game-screen" id="screen-result" aria-labelledby="result-title">
+      <main class="result-main">
+        <div class="result-mark" id="result-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="kicker" id="result-kicker">TURN RESULT</p>
+        <h1 id="result-title">猜中了！</h1>
+        <p class="result-sub" id="result-sub">这都能猜出来</p>
+
+        <div class="answer-card">
+          <span>答案是</span>
+          <strong id="result-word">火锅</strong>
+        </div>
+
+        <div class="points-line" id="result-points"></div>
+        <div class="mini-scores" id="result-scores"></div>
+      </main>
+      <div class="game-dock result-dock">
+        <p class="next-hint" id="next-hint">下一位：玩家 2</p>
+        <button class="btn btn-primary" id="btn-next-turn">下一位</button>
+      </div>
+    </section>
+
+    <!-- ==================== 最终结算 ==================== -->
+    <section class="screen screen-final game-screen" id="screen-final" aria-labelledby="final-title">
+      <main class="final-main">
+        <p class="kicker">GAME OVER</p>
+        <h1 id="final-title">本局结束</h1>
+        <p class="final-sub" id="final-sub">恭喜猜猜王拿下第一</p>
+
+        <div class="winner-card">
+          <div class="crown" aria-hidden="true">
+            <svg viewBox="0 0 48 32" fill="none"><path d="m4 9 10 7 10-12 10 12 10-7-4 18H8L4 9Z" fill="#F2C052" stroke="#20312A" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 27h24" stroke="#20312A" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <span>本局冠军</span>
+          <strong id="winner-name">玩家 1</strong>
+          <em id="winner-score">8 分</em>
+        </div>
+
+        <div class="final-list" id="final-list"></div>
+        <p class="final-note">没有输家，只有画得比较抽象的人。</p>
+      </main>
+      <div class="game-dock final-dock">
+        <button class="btn btn-primary" id="btn-play-again">再玩一局</button>
+        <button class="btn btn-ghost" id="btn-final-home">回到首页</button>
+      </div>
+    </section>
+
+    <!-- ==================== 在线入口 ==================== -->
+    <section class="screen screen-online-entry" id="screen-online-entry" aria-labelledby="online-entry-title">
+      <header class="topbar">
+        <button class="icon-btn" id="btn-online-entry-home" aria-label="返回首页">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="topbar-title">在线联机</span>
+        <span class="topbar-spacer"></span>
+      </header>
+      <main class="online-entry-main">
+        <div class="online-entry-copy">
+          <p class="kicker">PLAY TOGETHER</p>
+          <h1 id="online-entry-title">隔空，<br><span class="accent-word">开画。</span></h1>
+          <p>不同网络也能一起玩。<br>建个房间，把房间码发给朋友。</p>
+        </div>
+
+        <div class="online-entry-card">
+          <label class="field" for="online-name">
+            <span class="field-label">你的昵称</span>
+            <input id="online-name" type="text" maxlength="10" placeholder="怎么称呼你？" autocomplete="nickname" enterkeyhint="go">
+          </label>
+          <button class="btn btn-primary btn-block" id="btn-create-room">
+            <span class="btn-label">创建新房间</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="online-divider"><span>或加入朋友的房间</span></div>
+          <div class="join-room-row">
+            <input id="online-room-code" type="text" inputmode="numeric" maxlength="4" placeholder="4 位房间码" autocomplete="off" enterkeyhint="go" aria-label="4 位房间码">
+            <button class="btn btn-soft" id="btn-join-room">加入</button>
+          </div>
+        </div>
+
+        <div class="online-entry-status" id="online-entry-status" role="status"></div>
+        <p class="online-entry-note">在线联机由这局游戏的服务器同步。<br>房主开局前可以自定义或 AI 生成题库。</p>
+      </main>
+    </section>
+
+    <!-- ==================== 在线大厅 ==================== -->
+    <section class="screen screen-online-lobby" id="screen-online-lobby" aria-labelledby="lobby-title">
+      <header class="topbar">
+        <button class="icon-btn" data-online-exit aria-label="离开房间">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="topbar-title">房间 <strong id="lobby-code-top">----</strong></span>
+        <button class="text-btn" id="btn-share-room">分享</button>
+      </header>
+
+      <div class="page-scroll online-lobby-scroll" id="online-lobby-scroll">
+        <div class="lobby-hero">
+          <p class="kicker">ROOM IS OPEN</p>
+          <h1 id="lobby-title">等朋友<br>进来。</h1>
+          <p id="lobby-status">把房间码发给朋友，人齐就开画。</p>
+        </div>
+
+        <div class="invite-card">
+          <div class="invite-code-wrap">
+            <span>房间码</span>
+            <strong id="lobby-code">----</strong>
+          </div>
+          <button class="btn btn-soft" id="btn-copy-invite">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            复制邀请链接
+          </button>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>玩家</h2>
+              <p id="lobby-host-hint">房主可以开始游戏</p>
+            </div>
+            <span class="count-pill" id="lobby-player-count">1 / 8</span>
+          </div>
+          <div class="online-player-list" id="lobby-player-list"></div>
+        </section>
+
+        <section class="card lobby-config-card">
+          <div class="card-head">
+            <div>
+              <h2>本局题库</h2>
+              <p id="lobby-bank-meta">房主正在挑词</p>
+            </div>
+            <span class="count-pill" id="lobby-bank-count">0 词</span>
+          </div>
+          <div class="bank-preview" id="lobby-bank-preview"></div>
+          <div class="bank-actions" id="lobby-bank-actions">
+            <button class="btn btn-soft" id="btn-lobby-edit-bank">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 7.5 3 3" stroke="currentColor" stroke-width="1.8"/></svg>
+              编辑题库
+            </button>
+            <button class="btn btn-ai" id="btn-lobby-ai-bank">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 16.5c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z" fill="currentColor"/></svg>
+              AI 出题
+            </button>
+          </div>
+
+          <div class="lobby-settings">
+            <div class="setting">
+              <div class="setting-row">
+                <span>每轮时间</span>
+                <strong id="lobby-seconds-label">60 秒</strong>
+              </div>
+              <div class="segmented" id="lobby-seconds-segment" role="group" aria-label="每轮时间">
+                <button data-seconds="60">60 秒</button>
+                <button data-seconds="90">90 秒</button>
+                <button data-seconds="120">120 秒</button>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting-row">
+                <span>每人轮数</span>
+                <strong id="lobby-rounds-label">2 轮</strong>
+              </div>
+              <div class="segmented" id="lobby-rounds-segment" role="group" aria-label="每人轮数">
+                <button data-rounds="1">1 轮</button>
+                <button data-rounds="2">2 轮</button>
+                <button data-rounds="3">3 轮</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="setup-tip" id="lobby-tip">房主修改题库后，房间里的所有人会同步看到。至少 6 个词才能开局。</p>
+      </div>
+
+      <div class="bottom-dock" id="lobby-dock">
+        <div class="dock-info">
+          <strong id="lobby-dock-title">等待玩家</strong>
+          <span id="lobby-dock-sub">分享房间码邀请朋友</span>
+        </div>
+        <button class="btn btn-primary" id="btn-online-start">开始游戏</button>
+        <span class="online-waiting-pill" id="lobby-waiting" hidden>等待房主开始…</span>
+      </div>
+    </section>
+
+    <!-- ==================== 在线游戏 ==================== -->
+    <section class="screen screen-online-game game-screen" id="screen-online-game" aria-labelledby="online-game-title">
+      <div class="online-game-shell">
+        <header class="online-game-top">
+          <button class="icon-btn" data-online-exit aria-label="离开房间">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="online-room-indicator"><span>房间</span><strong id="og-room-code">----</strong></div>
+          <button class="host-skip" id="og-host-skip" hidden>跳过</button>
+          <div class="timer-pill" id="og-timer-pill">
+            <span id="og-timer">60</span><small id="og-timer-unit">s</small>
+          </div>
+        </header>
+        <div class="draw-progress"><span id="og-progress-bar"></span></div>
+        <div class="online-game-meta">
+          <span class="game-progress" id="og-progress">第 1 轮 · 1 / 4</span>
+          <span class="online-role" id="og-role">画手：玩家 1</span>
+          <button class="peek-btn" id="og-peek" aria-label="按住查看词语">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>按住看词</span>
+          </button>
+        </div>
+
+        <main class="online-stage">
+          <div class="online-canvas-paper" id="online-canvas-wrap">
+            <canvas id="online-canvas" aria-label="联机画布"></canvas>
+
+            <div class="online-overlay online-choose-overlay" id="og-choose" hidden>
+              <p class="kicker">ONLY FOR THE DRAWER</p>
+              <h2 id="online-game-title">选一个词</h2>
+              <p>选好后立刻开始计时</p>
+              <div class="online-word-options" id="og-word-options"></div>
+            </div>
+
+            <div class="online-overlay online-wait-overlay" id="og-wait" hidden>
+              <span class="online-wait-avatar" id="og-wait-avatar">?</span>
+              <h2><span id="og-wait-name">画手</span> 正在选词</h2>
+              <p>准备好，马上开画</p>
+              <span class="online-dots"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="online-overlay online-result-overlay" id="og-result" hidden>
+              <span class="online-result-icon" id="og-result-icon">✓</span>
+              <p class="kicker" id="og-result-kicker">ROUND OVER</p>
+              <h2 id="og-result-title">猜中了！</h2>
+              <p id="og-result-sub"></p>
+              <div class="online-answer"><span>答案是</span><strong id="og-result-word"></strong></div>
+              <div class="points-line" id="og-result-points"></div>
+              <p class="online-next-countdown" id="og-next-countdown"></p>
+              <button class="btn btn-primary" id="og-next" hidden>下一轮</button>
+            </div>
+
+            <div class="online-overlay online-paused-overlay" id="og-paused" hidden>
+              <span class="online-paused-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </span>
+              <h2>画手掉线了</h2>
+              <p>正在等 TA 回来，回来后会继续计时</p>
+              <button class="text-btn" id="og-paused-skip" hidden>房主：跳过这一轮</button>
+            </div>
+
+            <div class="online-overlay online-connection-overlay" id="og-connection" hidden>
+              <span class="online-dots"><i></i><i></i><i></i></span>
+              <h2>正在重新连接</h2>
+              <p>网络恢复后会自动回到房间</p>
+            </div>
+
+            <div class="online-peek-overlay" id="og-peek-overlay" hidden>
+              <span>你的词是</span>
+              <strong id="og-peek-word">火锅</strong>
+            </div>
+          </div>
+
+          <section class="online-lower">
+            <div class="online-feed-head">
+              <span id="og-feed-label">大家的猜测</span>
+              <span id="og-feed-count"></span>
+            </div>
+            <div class="online-guess-feed" id="og-feed" aria-live="polite"></div>
+
+            <form class="online-guess-form" id="og-guess-form" hidden>
+              <input id="og-guess-input" type="text" maxlength="30" placeholder="输入答案，抢先猜中…" autocomplete="off" enterkeyhint="send" aria-label="输入答案">
+              <button type="submit" id="og-guess-send">发送</button>
+            </form>
+
+            <div class="online-draw-tools" id="og-tools" hidden>
+              <div class="online-tool-row">
+                <div class="color-row" id="og-colors" role="group" aria-label="画笔颜色"></div>
+                <button class="tool-btn eraser-btn" id="og-eraser" aria-label="橡皮擦" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m8.5 19.5-4-4a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8l-8.2 8.2H8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 9 6 6M6 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="online-tool-row">
+                <div class="size-row" id="og-sizes" role="group" aria-label="画笔粗细">
+                  <button type="button" data-size="3" class="is-active" aria-label="细画笔"><i style="width:4px;height:4px"></i></button>
+                  <button type="button" data-size="7" aria-label="中画笔"><i style="width:8px;height:8px"></i></button>
+                  <button type="button" data-size="13" aria-label="粗画笔"><i style="width:13px;height:13px"></i></button>
+                </div>
+                <div class="toolbar-spacer"></div>
+                <button type="button" class="tool-btn" id="og-undo" aria-label="撤销上一笔">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M9 7 4 12l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12h8.5a5.5 5.5 0 0 1 0 11H12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="og-clear" aria-label="清空画布">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 13h9.4l.8-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <div class="online-score-strip" id="og-scores"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 在线结算 ==================== -->
+    <section class="screen screen-final game-screen" id="screen-online-final" aria-labelledby="online-final-title">
+      <main class="final-main">
+        <p class="kicker" id="online-final-kicker">GAME OVER · 房间 0000</p>
+        <h1 id="online-final-title">本局结束</h1>
+        <p class="final-sub" id="online-final-sub">恭喜拿下第一</p>
+        <div class="winner-card">
+          <div class="crown" aria-hidden="true">
+            <svg viewBox="0 0 48 32" fill="none"><path d="m4 9 10 7 10-12 10 12 10-7-4 18H8L4 9Z" fill="#F2C052" stroke="#20312A" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 27h24" stroke="#20312A" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <span>本局冠军</span>
+          <strong id="online-winner-name">玩家 1</strong>
+          <em id="online-winner-score">8 分</em>
+        </div>
+        <div class="final-list" id="online-final-list"></div>
+        <p class="final-note">没有输家，只有画得比较抽象的人。</p>
+      </main>
+      <div class="game-dock final-dock">
+        <button class="btn btn-primary" id="btn-online-again">再来一局</button>
+        <button class="btn btn-ghost" data-online-exit>离开房间</button>
+        <p class="online-final-wait" id="online-final-wait" hidden>等待房主开始下一局…</p>
+      </div>
+    </section>
+
+    <!-- ==================== 离开房间确认 ==================== -->
+    <div class="sheet" id="sheet-online-leave" hidden>
+      <div class="sheet-backdrop" data-close="sheet-online-leave"></div>
+      <div class="sheet-panel sheet-panel-compact" role="dialog" aria-modal="true" aria-labelledby="online-leave-title">
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+          <div>
+            <p class="kicker">LEAVE ROOM</p>
+            <h2 id="online-leave-title">要离开房间吗？</h2>
+          </div>
+          <button class="icon-btn" data-close="sheet-online-leave" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-scroll">
+          <p class="sheet-lead" id="online-leave-text">离开后可以凭房间码和昵称重新加入，但这一轮的进度可能已经过去。</p>
+          <div class="quit-actions">
+            <button class="btn btn-primary" data-close="sheet-online-leave">继续留在房间</button>
+            <button class="btn btn-ghost" id="btn-confirm-online-leave">离开房间</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 玩法弹层 ==================== -->
+    <div class="sheet" id="sheet-rules" hidden>
+      <div class="sheet-backdrop" data-close="sheet-rules"></div>
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+          <div>
+            <p class="kicker">HOW TO PLAY</p>
+            <h2 id="rules-title">玩法很简单</h2>
+          </div>
+          <button class="icon-btn" data-close="sheet-rules" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-scroll">
+          <div class="rules-list" id="rules-list"></div>
+          <div class="rules-tip">
+            <strong>计分方式</strong>
+            <p>猜中时，画手得 1 分，猜中的人得 2 分。没人猜中，这轮不得分。</p>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn btn-primary" data-close="sheet-rules">知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 题库编辑 ==================== -->
+    <div class="sheet" id="sheet-bank" hidden>
+      <div class="sheet-backdrop" data-close="sheet-bank"></div>
+      <div class="sheet-panel sheet-panel-tall" role="dialog" aria-modal="true" aria-labelledby="bank-title">
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+          <div>
+            <p class="kicker">WORD BANK</p>
+            <h2 id="bank-title">编辑题库</h2>
+          </div>
+          <div class="sheet-head-right">
+            <span class="count-pill" id="bank-sheet-count">36 词</span>
+            <button class="icon-btn" data-close="sheet-bank" aria-label="关闭">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="sheet-scroll bank-sheet-scroll">
+          <div class="bank-toolbar">
+            <form class="inline-add" id="word-add-form">
+              <input id="word-input" type="text" maxlength="12" placeholder="输入词语，例如「宇航员」" autocomplete="off">
+              <button type="submit" class="btn-small">添加</button>
+            </form>
+            <p class="bank-warning" id="bank-warning" hidden>至少需要 6 个词才能开始游戏</p>
+          </div>
+
+          <div class="word-grid" id="bank-word-list"></div>
+
+          <div class="sheet-section-head">
+            <h3>主题词包</h3>
+            <span>点一下，整包加入</span>
+          </div>
+          <div class="pack-list" id="pack-list"></div>
+
+          <button class="danger-text" id="btn-clear-bank">清空全部词语</button>
+        </div>
+        <div class="sheet-footer sheet-footer-row">
+          <span class="footer-tip">修改会即时保存</span>
+          <button class="btn btn-primary" data-close="sheet-bank">完成</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== AI 出题 ==================== -->
+    <div class="sheet" id="sheet-ai" hidden>
+      <div class="sheet-backdrop" data-close="sheet-ai"></div>
+      <div class="sheet-panel sheet-panel-tall" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+          <div class="title-with-icon">
+            <span class="spark-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 16c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <p class="kicker">AI WORD LAB</p>
+              <h2 id="ai-title">AI 出题</h2>
+            </div>
+          </div>
+          <button class="icon-btn" data-close="sheet-ai" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+
+        <div class="sheet-scroll" id="ai-setup">
+          <p class="sheet-lead">给 AI 一个主题，它会挑出好画又有意思的词。生成后，你还能再挑一遍。</p>
+
+          <label class="field" for="ai-topic">
+            <span class="field-label">这局想画点什么？</span>
+            <input id="ai-topic" type="text" maxlength="40" placeholder="不填也行，让 AI 自由发挥" autocomplete="off">
+          </label>
+          <div class="theme-chips" id="ai-theme-chips"></div>
+
+          <div class="form-block">
+            <span class="field-label">难度</span>
+            <div class="segmented segmented-3" id="ai-level-segment" role="group" aria-label="题目难度"></div>
+          </div>
+
+          <div class="form-block">
+            <span class="field-label">生成数量</span>
+            <div class="segmented segmented-3" id="ai-count-segment" role="group" aria-label="生成数量">
+              <button data-count="10">10 个</button>
+              <button data-count="15" class="is-active">15 个</button>
+              <button data-count="20">20 个</button>
+            </div>
+          </div>
+
+          <details class="ai-config" id="ai-config">
+            <summary>
+              <span class="config-summary">
+                <span class="status-dot" id="ai-status-dot"></span>
+                <span>AI 连接设置</span>
+              </span>
+              <span class="config-state" id="ai-config-state">未配置</span>
+            </summary>
+            <div class="config-body">
+              <label class="field" for="ai-key">
+                <span class="field-label">DeepSeek API Key</span>
+                <input id="ai-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+              </label>
+              <p class="field-hint">密钥只保存在这台设备的浏览器里；生成时会经本地服务转发给 AI 接口。若用启动器通过环境变量配置，这里可以留空。<a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取 API Key ↗</a></p>
+              <label class="field" for="ai-base">
+                <span class="field-label">接口地址</span>
+                <input id="ai-base" type="url" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false">
+              </label>
+              <label class="field" for="ai-model">
+                <span class="field-label">模型</span>
+                <input id="ai-model" type="text" placeholder="deepseek-chat" autocomplete="off" spellcheck="false">
+              </label>
+              <button class="btn btn-soft btn-small-wide" id="btn-save-ai-config" type="button">保存连接设置</button>
+            </div>
+          </details>
+
+          <div class="ai-status" id="ai-status" role="status"></div>
+
+          <button class="btn btn-primary btn-block" id="btn-ai-generate" type="button">
+            <span class="btn-label">生成题库</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 16c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z" fill="currentColor"/></svg>
+          </button>
+          <button class="text-btn text-btn-center" id="btn-local-generate" type="button">没有密钥？先用本地灵感包</button>
+          <p class="ai-privacy">AI 出题需要联网，并消耗你自己的 API 额度。</p>
+        </div>
+
+        <div class="sheet-scroll ai-results" id="ai-results" hidden>
+          <div class="ai-result-head">
+            <div>
+              <p class="kicker">AI SUGGESTIONS</p>
+              <h3>挑几个喜欢的</h3>
+            </div>
+            <span class="count-pill" id="ai-result-count">15 已选</span>
+          </div>
+          <p class="sheet-lead">点一下可以取消，加入后会直接进入本局题库。</p>
+          <div class="ai-word-grid" id="ai-word-grid"></div>
+          <div class="ai-result-actions">
+            <button class="btn btn-primary" id="btn-ai-add">加入题库</button>
+            <button class="btn btn-soft" id="btn-ai-back">调整主题</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 谁猜中了 ==================== -->
+    <div class="sheet" id="sheet-guesser" hidden>
+      <div class="sheet-backdrop" data-close="sheet-guesser"></div>
+      <div class="sheet-panel sheet-panel-compact" role="dialog" aria-modal="true" aria-labelledby="guesser-title">
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+          <div>
+            <p class="kicker">WHO GOT IT?</p>
+            <h2 id="guesser-title">谁先猜中了？</h2>
+          </div>
+          <button class="icon-btn" data-close="sheet-guesser" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-scroll">
+          <p class="sheet-lead" id="guesser-lead">猜中的人 +2 分，画手 +1 分。</p>
+          <div class="guesser-list" id="guesser-list"></div>
+          <button class="text-btn text-btn-center" id="btn-guess-cancel" type="button">还没猜中，继续画</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 结束游戏确认 ==================== -->
+    <div class="sheet" id="sheet-quit" hidden>
+      <div class="sheet-backdrop" data-close="sheet-quit"></div>
+      <div class="sheet-panel sheet-panel-compact" role="dialog" aria-modal="true" aria-labelledby="quit-title">
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+          <div>
+            <p class="kicker">END GAME</p>
+            <h2 id="quit-title">要结束本局吗？</h2>
+          </div>
+          <button class="icon-btn" data-close="sheet-quit" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-scroll">
+          <p class="sheet-lead">会直接进入结算，当前回合不计分。</p>
+          <div class="quit-actions">
+            <button class="btn btn-primary" data-close="sheet-quit">继续玩</button>
+            <button class="btn btn-ghost" id="btn-confirm-quit">结束并结算</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
