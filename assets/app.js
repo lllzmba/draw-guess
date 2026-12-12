@@ -15,14 +15,26 @@
   const COLORS = [
     { hex: '#20312A', name: '墨黑' },
     { hex: '#D95135', name: '珊瑚红' },
+    { hex: '#C42B2B', name: '正红' },
     { hex: '#E58A2B', name: '橙色' },
     { hex: '#D69A22', name: '姜黄' },
+    { hex: '#E3C84B', name: '柠檬黄' },
+    { hex: '#7C8C3B', name: '橄榄绿' },
     { hex: '#2D7158', name: '松针绿' },
+    { hex: '#67A97E', name: '薄荷绿' },
+    { hex: '#79B6D9', name: '天蓝' },
     { hex: '#3E7CB8', name: '湖水蓝' },
+    { hex: '#2F4A8A', name: '靛蓝' },
     { hex: '#8B5BB5', name: '葡萄紫' },
+    { hex: '#B99AD6', name: '淡紫' },
     { hex: '#B45C86', name: '莓粉' },
+    { hex: '#D94A72', name: '玫红' },
+    { hex: '#E8A0A8', name: '粉桃' },
+    { hex: '#E7B96B', name: '杏色' },
     { hex: '#7A5B3D', name: '栗棕' },
-    { hex: '#5A6670', name: '雾灰' }
+    { hex: '#5B3A29', name: '深棕' },
+    { hex: '#5A6670', name: '雾灰' },
+    { hex: '#9AA3A9', name: '银灰' }
   ];
 
   const $ = (selector, root = document) => root.querySelector(selector);
